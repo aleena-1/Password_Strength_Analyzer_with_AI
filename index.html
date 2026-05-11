@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Strength Analyzer with AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="workspace" aria-label="Password strength analyzer">
+      <div class="intro">
+        <div class="badge">Authentication Security Lab</div>
+        <h1>Password Strength Analyzer with AI</h1>
+        <p>Check entropy, common-password risk, breach-style patterns, and estimated cracking time without sending the password off your device.</p>
+      </div>
+
+      <section class="analyzer">
+        <div class="control-panel">
+          <label for="passwordInput">Password</label>
+          <div class="password-field">
+            <input id="passwordInput" type="password" autocomplete="new-password" spellcheck="false" placeholder="Type a password to analyze">
+            <button id="toggleVisibility" class="icon-button" type="button" aria-label="Show password" title="Show password">
+              <span aria-hidden="true">View</span>
+            </button>
+          </div>
+
+          <div class="meter" aria-label="Password strength meter">
+            <div id="meterFill" class="meter-fill"></div>
+          </div>
+
+          <div class="score-row">
+            <div>
+              <span class="eyebrow">Strength</span>
+              <strong id="strengthLabel">Waiting for input</strong>
+            </div>
+            <div>
+              <span class="eyebrow">Entropy</span>
+              <strong id="entropyValue">0 bits</strong>
+            </div>
+          </div>
+
+          <div class="simulator">
+            <div class="sim-header">
+              <span>Breach-Style Simulation</span>
+              <strong id="riskValue">Idle</strong>
+            </div>
+            <div class="sim-grid" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p id="simulationText">Enter a password to see how it behaves against common cracking strategies.</p>
+          </div>
+        </div>
+
+        <div class="results-panel">
+          <div class="time-card">
+            <span class="eyebrow">Estimated Cracking Time</span>
+            <strong id="crackTime">Not available</strong>
+            <p id="attackModel">Offline fast-hash estimate appears here after analysis.</p>
+          </div>
+
+          <div class="stats-grid">
+            <article>
+              <span id="commonStatus" class="status-dot"></span>
+              <p>Common Password Detection</p>
+              <strong id="commonValue">Unchecked</strong>
+            </article>
+            <article>
+              <span id="patternStatus" class="status-dot"></span>
+              <p>Pattern Risk</p>
+              <strong id="patternValue">Unchecked</strong>
+            </article>
+            <article>
+              <span id="charsetStatus" class="status-dot"></span>
+              <p>Character Variety</p>
+              <strong id="charsetValue">Unchecked</strong>
+            </article>
+            <article>
+              <span id="lengthStatus" class="status-dot"></span>
+              <p>Length</p>
+              <strong id="lengthValue">0 characters</strong>
+            </article>
+          </div>
+
+          <section class="suggestions" aria-labelledby="suggestionsTitle">
+            <h2 id="suggestionsTitle">AI Suggestions</h2>
+            <ul id="suggestionList">
+              <li>Start typing to receive targeted password improvement ideas.</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
